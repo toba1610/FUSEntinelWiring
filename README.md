@@ -13,7 +13,7 @@ PlatformIO firmware for checking a passive wiring harness with the Waveshare ESP
 | GP38 | GP26 |
 | GP37 | GP33 |
 
-The scan repeats once per second. A route is `IO` only when its expected input reads high and no other monitored input reads high. GPIO17 is also the AMOLED reset pin; the firmware leaves it high after display initialization, so GP36 is excluded from unexpected-input checks for the other routes.
+The scan repeats once per second. GP17 and GP36 are ordinary tester pins on the non-touch board; the AMOLED driver is initialized without an external reset GPIO.
 
 Use this only with an unpowered, passive harness. The tester drives 3.3V logic; do not connect it to powered circuitry or any signal above 3.3V. Add a series resistor (for example, 1 kOhm) to each driven line when testing unknown wiring.
 
