@@ -24,17 +24,17 @@ struct WiringTest {
 
 constexpr WiringTest wiringTests[] = {
     {L1_Strip, L1_ES},
-    {L2_Strip, L2_ES},
-    {L3_Strip, L3_ES},
     {L1S_Strip, L1S_ES},
+    {L2_Strip, L2_ES},
     {L2S_Strip, L2S_ES},
+    {L3_Strip, L3_ES},    
     {L3S_Strip, L3S_ES},
 };
 
 int OutputPin[] = {L1_Strip, L2_Strip, L3_Strip, L1S_Strip, L2S_Strip, L3S_Strip};
 int InputPin[] = {L1_ES, L2_ES, L3_ES, L1S_ES, L2S_ES, L3S_ES};
 int State_Pin[] = {0,0,0,0,0,0};
-const char* Name[] = {"L1", "L2", "L3", "L1S", "L2S", "L3S"};
+const char* Name[] = {"L1", "L1S", "L2", "L2S", "L3", "L3S"};
 
 int SwitchInput = 13;
 int SwitchOutput = 14;
@@ -144,7 +144,6 @@ void drawResults() {
     display->print("Switch");
 
   }
-  
 }
 
 void wiringCheck() {
