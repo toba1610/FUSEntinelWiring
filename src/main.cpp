@@ -108,7 +108,7 @@ void drawResults() {
     const int16_t columnX = 89 * check;
     const bool connected = status == 1;
     display->fillRoundRect(columnX, 0, 86, 180, 6, connected ? colorGreen : colorRed);
-    display->setTextColor(colorWhite);
+    display->setTextColor(colorBlack);
     display->setTextSize(4);
     display->setCursor(columnX + 8, 62);
     display->print(Name[check]);
@@ -197,12 +197,12 @@ void setup() {
 
   pinMode(SwitchSwitch, INPUT);
 
-  wiringCheck();
-  drawResults();
+  // wiringCheck();
+  // drawResults();
 }
 
 void loop() {
-  delay(1000);
+  delay(500);
   wiringCheck();
   drawResults();
 }
