@@ -39,11 +39,14 @@ const char* Name[] = {"L1", "L2", "L3", "L1S", "L2S", "L3S"};
 int SwitchInput = 13;
 int SwitchOutput = 14;
 
+int SwitchSwitch = 2;
+
 constexpr size_t testCount = sizeof(wiringTests) / sizeof(wiringTests[0]);
 constexpr uint16_t colorBlack = 0x0000;
 constexpr uint16_t colorWhite = 0xFFFF;
 constexpr uint16_t colorGreen = 0x07E0;
 constexpr uint16_t colorRed = 0xF800;
+constexpr uint16_t colorGrey = 0x8410;
 
 Arduino_DataBus *displayBus =
     new Arduino_ESP32QSPI(6, 47, 18, 7, 48, 5);
@@ -115,18 +118,29 @@ void drawResults() {
     displayedStatus[check] = status;
   }
 
+  bool SwitchSwitchState = readStableHigh(SwitchSwitch);
   bool SwitchState = readStableHigh(SwitchInput);
 
-  if (SwitchState == LOW){
+  if (SwitchSwitchState == LOW){
 
-    display->fillRoundRect(0, 183, 530, 57, 6, colorRed);
-    display->setCursor(115, 195);
-    display->print("Switch");
+    if (SwitchState == LOW){
 
-  } else {
+      display->fillRoundRect(0, 183, 530, 57, 6, colorRed);
+      display->setCursor(190, 195);
+      display->print("Switch");
 
-    display->fillRoundRect(0, 183, 530, 57, 6, colorGreen);
-    display->setCursor(115, 195);
+    } else {
+
+      display->fillRoundRect(0, 183, 530, 57, 6, colorGreen);
+      display->setCursor(190, 195);
+      display->print("Switch");
+
+    }
+    
+  } else{
+
+    display->fillRoundRect(0, 183, 530, 57, 6, colorGrey);
+    display->setCursor(190, 195);
     display->print("Switch");
 
   }
@@ -181,6 +195,8 @@ void setup() {
 
   digitalWrite(SwitchOutput, HIGH);
   pinMode(SwitchOutput, OUTPUT);
+
+  pinMode(SwitchSwitch, INPUT);
 
   wiringCheck();
   drawResults();
