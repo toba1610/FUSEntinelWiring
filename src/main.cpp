@@ -127,31 +127,34 @@ void drawResults() {
 
     if (SwitchState == LOW){
 
-      display->fillRoundRect(0, 0, 56, 536, 6, colorRed);
+      display->fillRoundRect(0, 0, 56, 352, 6, colorRed);
 
     } else {
 
-      display->fillRoundRect(0, 0, 56, 536, 6, colorGreen);
+      display->fillRoundRect(0, 0, 56, 352, 6, colorGreen);
 
     }
     
   } else{
 
-    display->fillRoundRect(0, 0, 56, 536, 6, colorGrey);
+    display->fillRoundRect(0, 0, 56, 352, 6, colorGrey);
 
   }
 
-  display->setCursor(20, 182);
+  int startpoint = 80;
+  int offset = 32;
+
+  display->setCursor(20, startpoint);
   display->print("S");
-  display->setCursor(20, 214);
+  display->setCursor(20, startpoint+offset);
   display->print("W");
-  display->setCursor(20, 246);
+  display->setCursor(20, startpoint+(offset*2));
   display->print("I");
-  display->setCursor(20, 279);
+  display->setCursor(20, startpoint+(offset*3));
   display->print("T");
-  display->setCursor(20, 311);
+  display->setCursor(20, startpoint+(offset*4));
   display->print("C");
-  display->setCursor(20, 343);
+  display->setCursor(20, startpoint+(offset*5));
   display->print("H");
 
 }
