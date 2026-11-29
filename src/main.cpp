@@ -36,10 +36,12 @@ int InputPin[] = {L1_ES, L2_ES, L3_ES, L1S_ES, L2S_ES, L3S_ES};
 int State_Pin[] = {0,0,0,0,0,0};
 const char* Name[] = {"L1", "L2", "L3", "L1S", "L2S", "L3S"};
 
+int SwitchInput = 13;
+int SwitchOutput = 14;
+
 constexpr size_t testCount = sizeof(wiringTests) / sizeof(wiringTests[0]);
 constexpr uint16_t colorBlack = 0x0000;
 constexpr uint16_t colorWhite = 0xFFFF;
-constexpr uint16_t colorRow = 0x18E3;
 constexpr uint16_t colorGreen = 0x07E0;
 constexpr uint16_t colorRed = 0xF800;
 
@@ -77,6 +79,7 @@ Arduino_GFX *display = new WaveshareRM67162(displayBus, GFX_NOT_DEFINED, 0);
 
 bool displayReady = false;
 bool testResults[testCount] = {};
+int displayedStatus[testCount] = {-1, -1, -1, -1, -1, -1};
 
 bool readStableHigh(uint8_t pin) {
   uint8_t highSamples = 0;
@@ -93,30 +96,41 @@ void drawResults() {
     return;
   }
 
-  display->fillScreen(colorBlack);
-  display->setTextColor(colorWhite);
-  display->setTextSize(4);
-
-  const int16_t screenWidth = display->width(); //536
-  const int16_t screenHeight = display->height(); //240
-
   for (uint8_t check = 0; check < 6; ++check){
-
-    if (InputPin[check] == State_Pin[check]){
-
-      display->fillRoundRect(0+(89*check), 0, 86, 240, 4, colorGreen);
-
-      display->setCursor(12+(89*check), 120);
-      display->print(Name[check]);
-
-    } else {
-
-      display->setCursor(12, check*30);
-      display->print(0);
-
+    const int status = InputPin[check] == State_Pin[check] ? 1 : 0;
+    if (displayedStatus[check] == status) {
+      continue;
     }
 
+    const int16_t columnX = 89 * check;
+    const bool connected = status == 1;
+    display->fillRoundRect(columnX, 0, 86, 180, 6, connected ? colorGreen : colorRed);
+    display->setTextColor(colorWhite);
+    display->setTextSize(4);
+    display->setCursor(columnX + 8, 62);
+    display->print(Name[check]);
+    display->setCursor(columnX + 12, 92);
+    display->print(connected ? "IO" : "NIO");
+
+    displayedStatus[check] = status;
   }
+
+  bool SwitchState = readStableHigh(SwitchInput);
+
+  if (SwitchState == LOW){
+
+    display->fillRoundRect(0, 183, 530, 57, 6, colorRed);
+    display->setCursor(115, 195);
+    display->print("Switch");
+
+  } else {
+
+    display->fillRoundRect(0, 183, 530, 57, 6, colorGreen);
+    display->setCursor(115, 195);
+    display->print("Switch");
+
+  }
+  
 }
 
 void wiringCheck() {
@@ -156,6 +170,7 @@ void setup() {
   displayReady = display->begin();
   if (displayReady) {
     display->setRotation(1);
+    display->fillScreen(colorBlack);
   } else {
     Serial.println("AMOLED initialization failed; scan continues over serial");
   }
@@ -163,6 +178,9 @@ void setup() {
   for (uint8_t inputPin : inputPins) {
     pinMode(inputPin, INPUT_PULLDOWN);
   }
+
+  digitalWrite(SwitchOutput, HIGH);
+  pinMode(SwitchOutput, OUTPUT);
 
   wiringCheck();
   drawResults();
