@@ -105,14 +105,16 @@ void drawResults() {
       continue;
     }
 
-    const int16_t columnX = 89 * check;
+    // Resolution 536x240
+
+    const int16_t columnY = 89 * check;
     const bool connected = status == 1;
-    display->fillRoundRect(columnX, 0, 86, 180, 6, connected ? colorGreen : colorRed);
+    display->fillRoundRect(60, columnY, 180, 84, 6, connected ? colorGreen : colorRed);
     display->setTextColor(colorBlack);
     display->setTextSize(4);
-    display->setCursor(columnX + 8, 62);
+    display->setCursor(80, columnY + 30);
     display->print(Name[check]);
-    display->setCursor(columnX + 12, 92);
+    display->setCursor(160, columnY + 30);
     display->print(connected ? "IO" : "NIO");
 
     displayedStatus[check] = status;
@@ -125,25 +127,33 @@ void drawResults() {
 
     if (SwitchState == LOW){
 
-      display->fillRoundRect(0, 183, 530, 57, 6, colorRed);
-      display->setCursor(190, 195);
-      display->print("Switch");
+      display->fillRoundRect(0, 0, 56, 536, 6, colorRed);
 
     } else {
 
-      display->fillRoundRect(0, 183, 530, 57, 6, colorGreen);
-      display->setCursor(190, 195);
-      display->print("Switch");
+      display->fillRoundRect(0, 0, 56, 536, 6, colorGreen);
 
     }
     
   } else{
 
-    display->fillRoundRect(0, 183, 530, 57, 6, colorGrey);
-    display->setCursor(190, 195);
-    display->print("Switch");
+    display->fillRoundRect(0, 0, 56, 536, 6, colorGrey);
 
   }
+
+  display->setCursor(20, 182);
+  display->print("S");
+  display->setCursor(20, 214);
+  display->print("W");
+  display->setCursor(20, 246);
+  display->print("I");
+  display->setCursor(20, 279);
+  display->print("T");
+  display->setCursor(20, 311);
+  display->print("C");
+  display->setCursor(20, 343);
+  display->print("H");
+
 }
 
 void wiringCheck() {
@@ -182,7 +192,7 @@ void setup() {
 
   displayReady = display->begin();
   if (displayReady) {
-    display->setRotation(1);
+    display->setRotation(4);
     display->fillScreen(colorBlack);
   } else {
     Serial.println("AMOLED initialization failed; scan continues over serial");
@@ -202,7 +212,7 @@ void setup() {
 }
 
 void loop() {
-  delay(500);
+  delay(250);
   wiringCheck();
   drawResults();
 }
