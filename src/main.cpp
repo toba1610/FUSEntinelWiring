@@ -127,21 +127,21 @@ void drawResults() {
 
     if (SwitchState == LOW){
 
-      display->fillRoundRect(0, 0, 56, 352, 6, colorRed);
+      display->fillRoundRect(0, 0, 56, 529, 6, colorRed);
 
     } else {
 
-      display->fillRoundRect(0, 0, 56, 352, 6, colorGreen);
+      display->fillRoundRect(0, 0, 56, 529, 6, colorGreen);
 
     }
     
   } else{
 
-    display->fillRoundRect(0, 0, 56, 352, 6, colorGrey);
+    display->fillRoundRect(0, 0, 56, 529, 6, colorGrey);
 
   }
 
-  int startpoint = 80;
+  int startpoint = 165;
   int offset = 32;
 
   display->setCursor(20, startpoint);
